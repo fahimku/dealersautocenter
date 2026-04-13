@@ -1,0 +1,442 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Source Sans 3", ui-sans-serif, system-ui, sans-serif;
+}
+
+/* ------------------------------------------------------------------ */
+/* Global base (from former index.css)                                */
+/* ------------------------------------------------------------------ */
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  margin: 0;
+}
+
+#root {
+  min-height: 100vh;
+}
+
+/* ------------------------------------------------------------------ */
+/* Design tokens + form + legacy template (from former App.css)      */
+/* Images: url('../images/file.png') relative to this CSS file       */
+/* ------------------------------------------------------------------ */
+
+:root {
+  /* Form page */
+  --form-text: #0f172a;
+  --form-text-muted: #475569;
+  --form-primary: #1d4ed8;
+  --form-primary-dark: #1e40af;
+  --form-primary-ring: rgba(29, 78, 216, 0.12);
+  --form-error: #b91c1c;
+  --form-border: rgba(148, 163, 184, 0.35);
+  --form-card-bg: linear-gradient(180deg, #ffffff 0%, #fafbfc 100%);
+  --form-card-shadow:
+    0 4px 6px -1px rgba(15, 23, 42, 0.06),
+    0 10px 24px -8px rgba(15, 23, 42, 0.08);
+
+  /* Legacy Vite starter (App.css) */
+  --text-h: #08060d;
+  --accent: #aa3bff;
+  --accent-bg: rgba(170, 59, 255, 0.1);
+  --accent-border: rgba(170, 59, 255, 0.5);
+  --border: #e5e4e7;
+  --social-bg: rgba(244, 243, 236, 0.5);
+  --shadow: rgba(0, 0, 0, 0.1) 0 10px 15px -3px, rgba(0, 0, 0, 0.05) 0 4px 6px -2px;
+}
+
+/* ========== Legacy starter template styles ========== */
+
+.counter {
+  font-size: 16px;
+  padding: 5px 10px;
+  border-radius: 5px;
+  color: var(--accent);
+  background: var(--accent-bg);
+  border: 2px solid transparent;
+  transition: border-color 0.3s;
+  margin-bottom: 24px;
+}
+
+.counter:hover {
+  border-color: var(--accent-border);
+}
+
+.counter:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.hero {
+  position: relative;
+}
+
+.hero .base,
+.hero .framework,
+.hero .vite {
+  inset-inline: 0;
+  margin: 0 auto;
+}
+
+.hero .base {
+  width: 170px;
+  position: relative;
+  z-index: 0;
+}
+
+.hero .framework,
+.hero .vite {
+  position: absolute;
+}
+
+.hero .framework {
+  z-index: 1;
+  top: 34px;
+  height: 28px;
+  transform: perspective(2000px) rotateZ(300deg) rotateX(44deg) rotateY(39deg) scale(1.4);
+}
+
+.hero .vite {
+  z-index: 0;
+  top: 107px;
+  height: 26px;
+  width: auto;
+  transform: perspective(2000px) rotateZ(300deg) rotateX(40deg) rotateY(39deg) scale(0.8);
+}
+
+#center {
+  display: flex;
+  flex-direction: column;
+  gap: 25px;
+  place-content: center;
+  place-items: center;
+  flex-grow: 1;
+}
+
+@media (max-width: 1024px) {
+  #center {
+    padding: 32px 20px 24px;
+    gap: 18px;
+  }
+}
+
+#next-steps {
+  display: flex;
+  border-top: 1px solid var(--border);
+  text-align: left;
+}
+
+#next-steps > div {
+  flex: 1 1 0;
+  padding: 32px;
+}
+
+@media (max-width: 1024px) {
+  #next-steps > div {
+    padding: 24px 20px;
+  }
+}
+
+#next-steps .icon {
+  margin-bottom: 16px;
+  width: 22px;
+  height: 22px;
+}
+
+@media (max-width: 1024px) {
+  #next-steps {
+    flex-direction: column;
+    text-align: center;
+  }
+}
+
+#docs {
+  border-right: 1px solid var(--border);
+}
+
+@media (max-width: 1024px) {
+  #docs {
+    border-right: none;
+    border-bottom: 1px solid var(--border);
+  }
+}
+
+#next-steps ul {
+  list-style: none;
+  padding: 0;
+  display: flex;
+  gap: 8px;
+  margin: 32px 0 0;
+}
+
+#next-steps ul .logo {
+  height: 18px;
+}
+
+#next-steps ul a {
+  color: var(--text-h);
+  font-size: 16px;
+  border-radius: 6px;
+  background: var(--social-bg);
+  display: flex;
+  padding: 6px 12px;
+  align-items: center;
+  gap: 8px;
+  text-decoration: none;
+  transition: box-shadow 0.3s;
+}
+
+#next-steps ul a:hover {
+  box-shadow: var(--shadow);
+}
+
+#next-steps ul a .button-icon {
+  height: 18px;
+  width: 18px;
+}
+
+@media (max-width: 1024px) {
+  #next-steps ul {
+    margin-top: 20px;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  #next-steps ul li {
+    flex: 1 1 calc(50% - 8px);
+  }
+
+  #next-steps ul a {
+    width: 100%;
+    justify-content: center;
+    box-sizing: border-box;
+  }
+}
+
+#spacer {
+  height: 88px;
+  border-top: 1px solid var(--border);
+}
+
+@media (max-width: 1024px) {
+  #spacer {
+    height: 48px;
+  }
+}
+
+.ticks {
+  position: relative;
+  width: 100%;
+}
+
+.ticks::before,
+.ticks::after {
+  content: '';
+  position: absolute;
+  top: -4.5px;
+  border: 5px solid transparent;
+}
+
+.ticks::before {
+  left: 0;
+  border-left-color: var(--border);
+}
+
+.ticks::after {
+  right: 0;
+  border-right-color: var(--border);
+}
+
+/* ========== Form page (Task 2) ========== */
+
+.form-page {
+  min-height: calc(100vh - 57px);
+  background-color: #f8fafc;
+}
+
+.form-page__bg {
+  pointer-events: none;
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+}
+
+.form-page__blob {
+  position: absolute;
+  border-radius: 9999px;
+  filter: blur(48px);
+}
+
+.form-page__blob--1 {
+  left: -8rem;
+  top: 5rem;
+  height: 18rem;
+  width: 18rem;
+  background-color: rgba(59, 130, 246, 0.1);
+}
+
+.form-page__blob--2 {
+  right: 0;
+  top: 10rem;
+  height: 16rem;
+  width: 16rem;
+  background-color: rgba(139, 92, 246, 0.1);
+}
+
+.form-page__blob--3 {
+  bottom: 5rem;
+  left: 25%;
+  height: 12rem;
+  width: 12rem;
+  background-color: rgba(6, 182, 212, 0.05);
+}
+
+.form-page__inner {
+  position: relative;
+  margin-left: auto;
+  margin-right: auto;
+  max-width: 28rem;
+  padding: 2.5rem 1rem;
+}
+
+@media (min-width: 640px) {
+  .form-page__inner {
+    padding-left: 1.5rem;
+    padding-right: 1.5rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  .form-page__inner {
+    max-width: 32rem;
+    padding-left: 2rem;
+    padding-right: 2rem;
+  }
+}
+
+.form-page__header {
+  margin-bottom: 2rem;
+}
+
+.form-page__eyebrow {
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--form-primary);
+}
+
+.form-page__title {
+  margin-top: 0.5rem;
+  margin-bottom: 0;
+  font-size: clamp(1.5rem, 4vw, 2rem);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+  color: var(--form-text);
+}
+
+.form-page__subtitle {
+  margin-top: 0.75rem;
+  margin-bottom: 0;
+  font-size: 0.875rem;
+  line-height: 1.6;
+  color: var(--form-text-muted);
+}
+
+.form-page__card {
+  padding: 1.75rem 1.25rem;
+  border-radius: 1rem;
+  border: 1px solid var(--form-border);
+  background: var(--form-card-bg);
+  box-shadow: var(--form-card-shadow);
+}
+
+@media (min-width: 640px) {
+  .form-page__card {
+    padding: 2rem 1.75rem;
+  }
+}
+
+.form-page__alert {
+  margin-bottom: 1.5rem;
+  border-radius: 0.5rem;
+}
+
+.form-page__alert .MuiAlert-message {
+  width: 100%;
+}
+
+.form-page__form {
+  width: 100%;
+}
+
+.form-page__fields {
+  margin-top: 0.25rem;
+  display: flex;
+  width: 100%;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.form-page__field {
+  width: 100%;
+}
+
+.form-page__field .MuiFormLabel-asterisk {
+  color: var(--form-error);
+  font-weight: 700;
+  margin-left: 0.125rem;
+}
+
+.form-page__field .MuiInputLabel-root {
+  font-weight: 600;
+  font-size: 0.9375rem;
+  color: var(--form-text-muted);
+}
+
+.form-page__field .MuiInputLabel-root.Mui-focused {
+  color: var(--form-primary);
+}
+
+.form-page__field .MuiInputLabel-root.Mui-error {
+  color: var(--form-error);
+}
+
+.form-page__field .MuiOutlinedInput-root {
+  border-radius: 0.5rem;
+  transition: box-shadow 0.2s ease;
+  background-color: rgba(255, 255, 255, 0.9);
+}
+
+.form-page__field .MuiOutlinedInput-root.Mui-focused {
+  box-shadow: 0 0 0 3px var(--form-primary-ring);
+}
+
+.form-page__field .MuiFormHelperText-root {
+  margin-top: 0.25rem;
+  margin-left: 0;
+  margin-right: 0;
+  font-size: 0.8125rem;
+  color: var(--form-text-muted);
+}
+
+.form-page__submit {
+  margin-top: 1.25rem;
+  padding-top: 0.65rem;
+  padding-bottom: 0.65rem;
+  font-size: 1rem !important;
+  font-weight: 700 !important;
+}
